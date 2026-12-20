@@ -1,13 +1,20 @@
 mode: rule
-log-level: warning
+log-level: info
 ipv6: false
 external-controller: 127.0.0.1:19090
 dns:
   enable: true
+  listen: 127.0.0.1:1053
   ipv6: false
+  enhanced-mode: redir-host
   nameserver:
-    - 1.1.1.1
+    - https://8.8.8.8/dns-query
+    - https://1.1.1.1/dns-query
+  proxy-server-nameserver:
+    - 223.5.5.5
     - 8.8.8.8
+  default-nameserver:
+    - 223.5.5.5
 listeners:
   - name: in-jp
     type: vless
@@ -164,242 +171,227 @@ proxy-providers:
     type: file
     path: /tmp/lists/jp.yaml
     health-check:
-      enable: true
-      url: http://www.gstatic.com/generate_204
-      interval: 10
-      timeout: 8000
-      lazy: false
+      enable: false
   kr:
     type: file
     path: /tmp/lists/kr.yaml
     health-check:
-      enable: true
-      url: http://www.gstatic.com/generate_204
-      interval: 10
-      timeout: 8000
-      lazy: false
+      enable: false
   us:
     type: file
     path: /tmp/lists/us.yaml
     health-check:
-      enable: true
-      url: http://www.gstatic.com/generate_204
-      interval: 10
-      timeout: 8000
-      lazy: false
+      enable: false
   ca:
     type: file
     path: /tmp/lists/ca.yaml
     health-check:
-      enable: true
-      url: http://www.gstatic.com/generate_204
-      interval: 10
-      timeout: 8000
-      lazy: false
+      enable: false
   vn:
     type: file
     path: /tmp/lists/vn.yaml
     health-check:
-      enable: true
-      url: http://www.gstatic.com/generate_204
-      interval: 10
-      timeout: 8000
-      lazy: false
+      enable: false
   th:
     type: file
     path: /tmp/lists/th.yaml
     health-check:
-      enable: true
-      url: http://www.gstatic.com/generate_204
-      interval: 10
-      timeout: 8000
-      lazy: false
+      enable: false
   mx:
     type: file
     path: /tmp/lists/mx.yaml
     health-check:
-      enable: true
-      url: http://www.gstatic.com/generate_204
-      interval: 10
-      timeout: 8000
-      lazy: false
+      enable: false
   ar:
     type: file
     path: /tmp/lists/ar.yaml
     health-check:
-      enable: true
-      url: http://www.gstatic.com/generate_204
-      interval: 10
-      timeout: 8000
-      lazy: false
+      enable: false
   ae:
     type: file
     path: /tmp/lists/ae.yaml
     health-check:
-      enable: true
-      url: http://www.gstatic.com/generate_204
-      interval: 10
-      timeout: 8000
-      lazy: false
+      enable: false
   ec:
     type: file
     path: /tmp/lists/ec.yaml
     health-check:
-      enable: true
-      url: http://www.gstatic.com/generate_204
-      interval: 10
-      timeout: 8000
-      lazy: false
+      enable: false
   hu:
     type: file
     path: /tmp/lists/hu.yaml
     health-check:
-      enable: true
-      url: http://www.gstatic.com/generate_204
-      interval: 10
-      timeout: 8000
-      lazy: false
+      enable: false
   ua:
     type: file
     path: /tmp/lists/ua.yaml
     health-check:
-      enable: true
-      url: http://www.gstatic.com/generate_204
-      interval: 10
-      timeout: 8000
-      lazy: false
+      enable: false
   ru:
     type: file
     path: /tmp/lists/ru.yaml
     health-check:
-      enable: true
-      url: http://www.gstatic.com/generate_204
-      interval: 10
-      timeout: 8000
-      lazy: false
+      enable: false
   fr:
     type: file
     path: /tmp/lists/fr.yaml
     health-check:
-      enable: true
-      url: http://www.gstatic.com/generate_204
-      interval: 10
-      timeout: 8000
-      lazy: false
+      enable: false
   dk:
     type: file
     path: /tmp/lists/dk.yaml
     health-check:
-      enable: true
-      url: http://www.gstatic.com/generate_204
-      interval: 10
-      timeout: 8000
-      lazy: false
+      enable: false
 proxy-groups:
   - name: HOME-JP
-    type: fallback
+    type: url-test
     use:
       - jp
-    url: "http://www.gstatic.com/generate_204"
-    interval: 10
+    url: "https://1.1.1.1/cdn-cgi/trace"
+    expected-status: 200
+    interval: 120
+    timeout: 8000
+    tolerance: 80
     lazy: false
   - name: HOME-KR
-    type: fallback
+    type: url-test
     use:
       - kr
-    url: "http://www.gstatic.com/generate_204"
-    interval: 10
+    url: "https://1.1.1.1/cdn-cgi/trace"
+    expected-status: 200
+    interval: 120
+    timeout: 8000
+    tolerance: 80
     lazy: false
   - name: HOME-US
-    type: fallback
+    type: url-test
     use:
       - us
-    url: "http://www.gstatic.com/generate_204"
-    interval: 10
+    url: "https://1.1.1.1/cdn-cgi/trace"
+    expected-status: 200
+    interval: 120
+    timeout: 8000
+    tolerance: 80
     lazy: false
   - name: HOME-CA
-    type: fallback
+    type: url-test
     use:
       - ca
-    url: "http://www.gstatic.com/generate_204"
-    interval: 10
+    url: "https://1.1.1.1/cdn-cgi/trace"
+    expected-status: 200
+    interval: 120
+    timeout: 8000
+    tolerance: 80
     lazy: false
   - name: HOME-VN
-    type: fallback
+    type: url-test
     use:
       - vn
-    url: "http://www.gstatic.com/generate_204"
-    interval: 10
+    url: "https://1.1.1.1/cdn-cgi/trace"
+    expected-status: 200
+    interval: 120
+    timeout: 8000
+    tolerance: 80
     lazy: false
   - name: HOME-TH
-    type: fallback
+    type: url-test
     use:
       - th
-    url: "http://www.gstatic.com/generate_204"
-    interval: 10
+    url: "https://1.1.1.1/cdn-cgi/trace"
+    expected-status: 200
+    interval: 120
+    timeout: 8000
+    tolerance: 80
     lazy: false
   - name: HOME-MX
-    type: fallback
+    type: url-test
     use:
       - mx
-    url: "http://www.gstatic.com/generate_204"
-    interval: 10
+    url: "https://1.1.1.1/cdn-cgi/trace"
+    expected-status: 200
+    interval: 120
+    timeout: 8000
+    tolerance: 80
     lazy: false
   - name: HOME-AR
-    type: fallback
+    type: url-test
     use:
       - ar
-    url: "http://www.gstatic.com/generate_204"
-    interval: 10
+    url: "https://1.1.1.1/cdn-cgi/trace"
+    expected-status: 200
+    interval: 120
+    timeout: 8000
+    tolerance: 80
     lazy: false
   - name: HOME-AE
-    type: fallback
+    type: url-test
     use:
       - ae
-    url: "http://www.gstatic.com/generate_204"
-    interval: 10
+    url: "https://1.1.1.1/cdn-cgi/trace"
+    expected-status: 200
+    interval: 120
+    timeout: 8000
+    tolerance: 80
     lazy: false
   - name: HOME-EC
-    type: fallback
+    type: url-test
     use:
       - ec
-    url: "http://www.gstatic.com/generate_204"
-    interval: 10
+    url: "https://1.1.1.1/cdn-cgi/trace"
+    expected-status: 200
+    interval: 120
+    timeout: 8000
+    tolerance: 80
     lazy: false
   - name: HOME-HU
-    type: fallback
+    type: url-test
     use:
       - hu
-    url: "http://www.gstatic.com/generate_204"
-    interval: 10
+    url: "https://1.1.1.1/cdn-cgi/trace"
+    expected-status: 200
+    interval: 120
+    timeout: 8000
+    tolerance: 80
     lazy: false
   - name: HOME-UA
-    type: fallback
+    type: url-test
     use:
       - ua
-    url: "http://www.gstatic.com/generate_204"
-    interval: 10
+    url: "https://1.1.1.1/cdn-cgi/trace"
+    expected-status: 200
+    interval: 120
+    timeout: 8000
+    tolerance: 80
     lazy: false
   - name: HOME-RU
-    type: fallback
+    type: url-test
     use:
       - ru
-    url: "http://www.gstatic.com/generate_204"
-    interval: 10
+    url: "https://1.1.1.1/cdn-cgi/trace"
+    expected-status: 200
+    interval: 120
+    timeout: 8000
+    tolerance: 80
     lazy: false
   - name: HOME-FR
-    type: fallback
+    type: url-test
     use:
       - fr
-    url: "http://www.gstatic.com/generate_204"
-    interval: 10
+    url: "https://1.1.1.1/cdn-cgi/trace"
+    expected-status: 200
+    interval: 120
+    timeout: 8000
+    tolerance: 80
     lazy: false
   - name: HOME-DK
-    type: fallback
+    type: url-test
     use:
       - dk
-    url: "http://www.gstatic.com/generate_204"
-    interval: 10
+    url: "https://1.1.1.1/cdn-cgi/trace"
+    expected-status: 200
+    interval: 120
+    timeout: 8000
+    tolerance: 80
     lazy: false
 rules:
   - IN-NAME,in-jp,HOME-JP
