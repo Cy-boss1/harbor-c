@@ -2,3 +2,5 @@ RU
 US
 FR
 DK
+JP
+KR
