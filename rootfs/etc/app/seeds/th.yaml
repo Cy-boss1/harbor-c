@@ -4,13 +4,13 @@ proxies:
     server: 119.42.87.10
     port: 1954
     proto: tcp
-    cipher: AES-128-CBC
-    auth: SHA1
     udp: false
     username: "vpn"
     password: "vpn"
+    cipher: AES-128-CBC
     data-ciphers: [AES-128-CBC]
     data-ciphers-fallback: AES-128-CBC
+    auth: SHA1
     comp-lzo: "no"
     ca: |
       -----BEGIN CERTIFICATE-----
