@@ -9,6 +9,7 @@ for f in /etc/app/seeds/*.yaml; do
   b=$(basename "$f")
   [ -f "/tmp/lists/$b" ] || cp "$f" "/tmp/lists/$b"
 done
+cp /etc/app/core.yaml /tmp/app/core.yaml
 sed "s/__CLIENT_ID__/${CLIENT_ID}/g" /etc/app/xray.json > /tmp/app/xray.json
 sed "s/__FEED_TOKEN__/${FEED_TOKEN}/g" /etc/app/edge.conf > /tmp/app/edge.conf
 # combined subscription (base64 vless list, one link per country path)
