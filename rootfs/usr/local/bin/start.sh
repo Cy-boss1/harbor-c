@@ -13,7 +13,7 @@ sed "s/__CLIENT_ID__/${CLIENT_ID}/g" /etc/app/core.yaml > /tmp/app/core.yaml
 sed "s/__FEED_TOKEN__/${FEED_TOKEN}/g" /etc/app/edge.conf > /tmp/app/edge.conf
 # combined subscription (base64 vless list, one link per country path)
 LINKS=""
-for cc in ru us fr dk; do
+for cc in ru us fr dk jp kr; do
   CC=$(echo "$cc" | tr 'a-z' 'A-Z')
   LINK="vless://${CLIENT_ID}@${DOMAIN}:443?encryption=none&security=tls&sni=${DOMAIN}&fp=chrome&type=ws&host=${DOMAIN}&path=%2Fch%2F${cc}#${CC}-Home"
   LINKS="${LINKS}${LINK}
