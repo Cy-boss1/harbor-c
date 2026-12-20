@@ -49,6 +49,26 @@ listeners:
     users:
       - username: u
         uuid: "__CLIENT_ID__"
+  - name: in-jp
+    type: vless
+    port: 18104
+    listen: 127.0.0.1
+    udp: true
+    allow-insecure: true
+    ws-path: "/ch/jp"
+    users:
+      - username: u
+        uuid: "__CLIENT_ID__"
+  - name: in-kr
+    type: vless
+    port: 18105
+    listen: 127.0.0.1
+    udp: true
+    allow-insecure: true
+    ws-path: "/ch/kr"
+    users:
+      - username: u
+        uuid: "__CLIENT_ID__"
 proxy-providers:
   ru:
     type: file
@@ -86,6 +106,24 @@ proxy-providers:
       interval: 10
       timeout: 8000
       lazy: false
+  jp:
+    type: file
+    path: /tmp/lists/jp.yaml
+    health-check:
+      enable: true
+      url: http://www.gstatic.com/generate_204
+      interval: 10
+      timeout: 8000
+      lazy: false
+  kr:
+    type: file
+    path: /tmp/lists/kr.yaml
+    health-check:
+      enable: true
+      url: http://www.gstatic.com/generate_204
+      interval: 10
+      timeout: 8000
+      lazy: false
 proxy-groups:
   - name: HOME-RU
     type: fallback
@@ -115,9 +153,25 @@ proxy-groups:
     url: "http://www.gstatic.com/generate_204"
     interval: 10
     lazy: false
+  - name: HOME-JP
+    type: fallback
+    use:
+      - jp
+    url: "http://www.gstatic.com/generate_204"
+    interval: 10
+    lazy: false
+  - name: HOME-KR
+    type: fallback
+    use:
+      - kr
+    url: "http://www.gstatic.com/generate_204"
+    interval: 10
+    lazy: false
 rules:
   - IN-NAME,in-ru,HOME-RU
   - IN-NAME,in-us,HOME-US
   - IN-NAME,in-fr,HOME-FR
   - IN-NAME,in-dk,HOME-DK
+  - IN-NAME,in-jp,HOME-JP
+  - IN-NAME,in-kr,HOME-KR
   - MATCH,REJECT
