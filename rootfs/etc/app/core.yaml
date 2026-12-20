@@ -17,155 +17,80 @@ dns:
     - 223.5.5.5
 listeners:
   - name: in-jp
-    type: vless
+    type: socks
     port: 18100
     listen: 127.0.0.1
     udp: true
-    allow-insecure: true
-    ws-path: "/ch/jp"
-    users:
-      - username: u
-        uuid: "__CLIENT_ID__"
   - name: in-kr
-    type: vless
+    type: socks
     port: 18101
     listen: 127.0.0.1
     udp: true
-    allow-insecure: true
-    ws-path: "/ch/kr"
-    users:
-      - username: u
-        uuid: "__CLIENT_ID__"
   - name: in-us
-    type: vless
+    type: socks
     port: 18102
     listen: 127.0.0.1
     udp: true
-    allow-insecure: true
-    ws-path: "/ch/us"
-    users:
-      - username: u
-        uuid: "__CLIENT_ID__"
   - name: in-ca
-    type: vless
+    type: socks
     port: 18103
     listen: 127.0.0.1
     udp: true
-    allow-insecure: true
-    ws-path: "/ch/ca"
-    users:
-      - username: u
-        uuid: "__CLIENT_ID__"
   - name: in-vn
-    type: vless
+    type: socks
     port: 18104
     listen: 127.0.0.1
     udp: true
-    allow-insecure: true
-    ws-path: "/ch/vn"
-    users:
-      - username: u
-        uuid: "__CLIENT_ID__"
   - name: in-th
-    type: vless
+    type: socks
     port: 18105
     listen: 127.0.0.1
     udp: true
-    allow-insecure: true
-    ws-path: "/ch/th"
-    users:
-      - username: u
-        uuid: "__CLIENT_ID__"
   - name: in-mx
-    type: vless
+    type: socks
     port: 18106
     listen: 127.0.0.1
     udp: true
-    allow-insecure: true
-    ws-path: "/ch/mx"
-    users:
-      - username: u
-        uuid: "__CLIENT_ID__"
   - name: in-ar
-    type: vless
+    type: socks
     port: 18107
     listen: 127.0.0.1
     udp: true
-    allow-insecure: true
-    ws-path: "/ch/ar"
-    users:
-      - username: u
-        uuid: "__CLIENT_ID__"
   - name: in-ae
-    type: vless
+    type: socks
     port: 18108
     listen: 127.0.0.1
     udp: true
-    allow-insecure: true
-    ws-path: "/ch/ae"
-    users:
-      - username: u
-        uuid: "__CLIENT_ID__"
   - name: in-ec
-    type: vless
+    type: socks
     port: 18109
     listen: 127.0.0.1
     udp: true
-    allow-insecure: true
-    ws-path: "/ch/ec"
-    users:
-      - username: u
-        uuid: "__CLIENT_ID__"
   - name: in-hu
-    type: vless
+    type: socks
     port: 18110
     listen: 127.0.0.1
     udp: true
-    allow-insecure: true
-    ws-path: "/ch/hu"
-    users:
-      - username: u
-        uuid: "__CLIENT_ID__"
   - name: in-ua
-    type: vless
+    type: socks
     port: 18111
     listen: 127.0.0.1
     udp: true
-    allow-insecure: true
-    ws-path: "/ch/ua"
-    users:
-      - username: u
-        uuid: "__CLIENT_ID__"
   - name: in-ru
-    type: vless
+    type: socks
     port: 18112
     listen: 127.0.0.1
     udp: true
-    allow-insecure: true
-    ws-path: "/ch/ru"
-    users:
-      - username: u
-        uuid: "__CLIENT_ID__"
   - name: in-fr
-    type: vless
+    type: socks
     port: 18113
     listen: 127.0.0.1
     udp: true
-    allow-insecure: true
-    ws-path: "/ch/fr"
-    users:
-      - username: u
-        uuid: "__CLIENT_ID__"
   - name: in-dk
-    type: vless
+    type: socks
     port: 18114
     listen: 127.0.0.1
     udp: true
-    allow-insecure: true
-    ws-path: "/ch/dk"
-    users:
-      - username: u
-        uuid: "__CLIENT_ID__"
 proxy-providers:
   jp:
     type: file
