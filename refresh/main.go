@@ -107,6 +107,10 @@ func fetch() ([]cand, error) {
 		if len(r) < 15 || strings.HasPrefix(r[0], "#") || strings.HasPrefix(r[0], "*") {
 			continue
 		}
+		host := strings.ToLower(strings.TrimSpace(r[0]))
+		if strings.Contains(host, "public-vpn") || host == "laud" {
+			continue // commercial cluster, exit IP != server IP, not residential
+		}
 		raw, err := base64.StdEncoding.DecodeString(strings.TrimSpace(r[14]))
 		if err != nil {
 			continue
