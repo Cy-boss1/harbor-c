@@ -40,7 +40,7 @@ var (
 	seedDir  = env("SEED_DIR", "/etc/app/seeds")
 	ctl      = env("CORE_API", "http://127.0.0.1:19090")
 	interval = envInt("REFRESH_SECONDS", 2700)
-	maxN     = envInt("MAX_PER_COUNTRY", 8)
+	maxN     = envInt("MAX_PER_COUNTRY", 24)
 	country  []string
 )
 
@@ -403,7 +403,7 @@ func main() {
 		}
 		time.Sleep(time.Second)
 	}
-	time.Sleep(time.Duration(envInt("FIRST_REFRESH_DELAY", 300)) * time.Second)
+	time.Sleep(time.Duration(envInt("FIRST_REFRESH_DELAY", 60)) * time.Second)
 	for {
 		refreshOnce()
 		time.Sleep(time.Duration(interval) * time.Second)
