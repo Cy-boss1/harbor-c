@@ -40,7 +40,7 @@ var (
 	seedDir  = env("SEED_DIR", "/etc/app/seeds")
 	ctl      = env("CORE_API", "http://127.0.0.1:19090")
 	interval = envInt("REFRESH_SECONDS", 2700)
-	maxN     = envInt("MAX_PER_COUNTRY", 4)
+	maxN     = envInt("MAX_PER_COUNTRY", 8)
 	country  []string
 )
 
@@ -170,7 +170,7 @@ func indent(s string) string {
 
 func render(c cand, name string) string {
 	var b bytes.Buffer
-	fmt.Fprintf(&b, "  - name: %s\n    type: openvpn\n    server: %s\n    port: %d\n    proto: %s\n    cipher: AES-128-CBC\n    auth: SHA1\n", name, c.Server, c.Port, c.Proto)
+	fmt.Fprintf(&b, "  - name: %s\n    type: openvpn\n    server: %s\n    port: %d\n    proto: %s\n    udp: false\n    username: \"vpn\"\n    password: \"vpn\"\n    cipher: AES-128-CBC\n    data-ciphers: [AES-128-CBC]\n    data-ciphers-fallback: AES-128-CBC\n    auth: SHA1\n    comp-lzo: \"no\"\n", name, c.Server, c.Port, c.Proto)
 	for _, t := range []string{"ca", "cert", "key"} {
 		fmt.Fprintf(&b, "    %s: |\n%s", t, indent(block(c.Cfg, t)))
 	}
