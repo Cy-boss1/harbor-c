@@ -1,0 +1,123 @@
+mode: rule
+log-level: warning
+ipv6: false
+external-controller: 127.0.0.1:19090
+dns:
+  enable: true
+  ipv6: false
+  nameserver:
+    - 1.1.1.1
+    - 8.8.8.8
+listeners:
+  - name: in-ru
+    type: vless
+    port: 18100
+    listen: 127.0.0.1
+    udp: true
+    allow-insecure: true
+    ws-path: "/ch/ru"
+    users:
+      - username: u
+        uuid: "__CLIENT_ID__"
+  - name: in-us
+    type: vless
+    port: 18101
+    listen: 127.0.0.1
+    udp: true
+    allow-insecure: true
+    ws-path: "/ch/us"
+    users:
+      - username: u
+        uuid: "__CLIENT_ID__"
+  - name: in-fr
+    type: vless
+    port: 18102
+    listen: 127.0.0.1
+    udp: true
+    allow-insecure: true
+    ws-path: "/ch/fr"
+    users:
+      - username: u
+        uuid: "__CLIENT_ID__"
+  - name: in-dk
+    type: vless
+    port: 18103
+    listen: 127.0.0.1
+    udp: true
+    allow-insecure: true
+    ws-path: "/ch/dk"
+    users:
+      - username: u
+        uuid: "__CLIENT_ID__"
+proxy-providers:
+  ru:
+    type: file
+    path: /tmp/lists/ru.yaml
+    health-check:
+      enable: true
+      url: http://www.gstatic.com/generate_204
+      interval: 10
+      timeout: 8000
+      lazy: false
+  us:
+    type: file
+    path: /tmp/lists/us.yaml
+    health-check:
+      enable: true
+      url: http://www.gstatic.com/generate_204
+      interval: 10
+      timeout: 8000
+      lazy: false
+  fr:
+    type: file
+    path: /tmp/lists/fr.yaml
+    health-check:
+      enable: true
+      url: http://www.gstatic.com/generate_204
+      interval: 10
+      timeout: 8000
+      lazy: false
+  dk:
+    type: file
+    path: /tmp/lists/dk.yaml
+    health-check:
+      enable: true
+      url: http://www.gstatic.com/generate_204
+      interval: 10
+      timeout: 8000
+      lazy: false
+proxy-groups:
+  - name: HOME-RU
+    type: fallback
+    use:
+      - ru
+    url: "http://www.gstatic.com/generate_204"
+    interval: 10
+    lazy: false
+  - name: HOME-US
+    type: fallback
+    use:
+      - us
+    url: "http://www.gstatic.com/generate_204"
+    interval: 10
+    lazy: false
+  - name: HOME-FR
+    type: fallback
+    use:
+      - fr
+    url: "http://www.gstatic.com/generate_204"
+    interval: 10
+    lazy: false
+  - name: HOME-DK
+    type: fallback
+    use:
+      - dk
+    url: "http://www.gstatic.com/generate_204"
+    interval: 10
+    lazy: false
+rules:
+  - IN-NAME,in-ru,HOME-RU
+  - IN-NAME,in-us,HOME-US
+  - IN-NAME,in-fr,HOME-FR
+  - IN-NAME,in-dk,HOME-DK
+  - MATCH,REJECT
