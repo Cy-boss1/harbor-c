@@ -1,0 +1,598 @@
+{
+ "log": {
+  "loglevel": "warning"
+ },
+ "inbounds": [
+  {
+   "tag": "in-jp",
+   "listen": "127.0.0.1",
+   "port": 18200,
+   "protocol": "vless",
+   "settings": {
+    "clients": [
+     {
+      "id": "__CLIENT_ID__"
+     }
+    ],
+    "decryption": "none"
+   },
+   "streamSettings": {
+    "network": "ws",
+    "wsSettings": {
+     "path": "/ch/jp"
+    }
+   }
+  },
+  {
+   "tag": "in-kr",
+   "listen": "127.0.0.1",
+   "port": 18201,
+   "protocol": "vless",
+   "settings": {
+    "clients": [
+     {
+      "id": "__CLIENT_ID__"
+     }
+    ],
+    "decryption": "none"
+   },
+   "streamSettings": {
+    "network": "ws",
+    "wsSettings": {
+     "path": "/ch/kr"
+    }
+   }
+  },
+  {
+   "tag": "in-us",
+   "listen": "127.0.0.1",
+   "port": 18202,
+   "protocol": "vless",
+   "settings": {
+    "clients": [
+     {
+      "id": "__CLIENT_ID__"
+     }
+    ],
+    "decryption": "none"
+   },
+   "streamSettings": {
+    "network": "ws",
+    "wsSettings": {
+     "path": "/ch/us"
+    }
+   }
+  },
+  {
+   "tag": "in-ca",
+   "listen": "127.0.0.1",
+   "port": 18203,
+   "protocol": "vless",
+   "settings": {
+    "clients": [
+     {
+      "id": "__CLIENT_ID__"
+     }
+    ],
+    "decryption": "none"
+   },
+   "streamSettings": {
+    "network": "ws",
+    "wsSettings": {
+     "path": "/ch/ca"
+    }
+   }
+  },
+  {
+   "tag": "in-vn",
+   "listen": "127.0.0.1",
+   "port": 18204,
+   "protocol": "vless",
+   "settings": {
+    "clients": [
+     {
+      "id": "__CLIENT_ID__"
+     }
+    ],
+    "decryption": "none"
+   },
+   "streamSettings": {
+    "network": "ws",
+    "wsSettings": {
+     "path": "/ch/vn"
+    }
+   }
+  },
+  {
+   "tag": "in-th",
+   "listen": "127.0.0.1",
+   "port": 18205,
+   "protocol": "vless",
+   "settings": {
+    "clients": [
+     {
+      "id": "__CLIENT_ID__"
+     }
+    ],
+    "decryption": "none"
+   },
+   "streamSettings": {
+    "network": "ws",
+    "wsSettings": {
+     "path": "/ch/th"
+    }
+   }
+  },
+  {
+   "tag": "in-mx",
+   "listen": "127.0.0.1",
+   "port": 18206,
+   "protocol": "vless",
+   "settings": {
+    "clients": [
+     {
+      "id": "__CLIENT_ID__"
+     }
+    ],
+    "decryption": "none"
+   },
+   "streamSettings": {
+    "network": "ws",
+    "wsSettings": {
+     "path": "/ch/mx"
+    }
+   }
+  },
+  {
+   "tag": "in-ar",
+   "listen": "127.0.0.1",
+   "port": 18207,
+   "protocol": "vless",
+   "settings": {
+    "clients": [
+     {
+      "id": "__CLIENT_ID__"
+     }
+    ],
+    "decryption": "none"
+   },
+   "streamSettings": {
+    "network": "ws",
+    "wsSettings": {
+     "path": "/ch/ar"
+    }
+   }
+  },
+  {
+   "tag": "in-ae",
+   "listen": "127.0.0.1",
+   "port": 18208,
+   "protocol": "vless",
+   "settings": {
+    "clients": [
+     {
+      "id": "__CLIENT_ID__"
+     }
+    ],
+    "decryption": "none"
+   },
+   "streamSettings": {
+    "network": "ws",
+    "wsSettings": {
+     "path": "/ch/ae"
+    }
+   }
+  },
+  {
+   "tag": "in-ec",
+   "listen": "127.0.0.1",
+   "port": 18209,
+   "protocol": "vless",
+   "settings": {
+    "clients": [
+     {
+      "id": "__CLIENT_ID__"
+     }
+    ],
+    "decryption": "none"
+   },
+   "streamSettings": {
+    "network": "ws",
+    "wsSettings": {
+     "path": "/ch/ec"
+    }
+   }
+  },
+  {
+   "tag": "in-hu",
+   "listen": "127.0.0.1",
+   "port": 18210,
+   "protocol": "vless",
+   "settings": {
+    "clients": [
+     {
+      "id": "__CLIENT_ID__"
+     }
+    ],
+    "decryption": "none"
+   },
+   "streamSettings": {
+    "network": "ws",
+    "wsSettings": {
+     "path": "/ch/hu"
+    }
+   }
+  },
+  {
+   "tag": "in-ua",
+   "listen": "127.0.0.1",
+   "port": 18211,
+   "protocol": "vless",
+   "settings": {
+    "clients": [
+     {
+      "id": "__CLIENT_ID__"
+     }
+    ],
+    "decryption": "none"
+   },
+   "streamSettings": {
+    "network": "ws",
+    "wsSettings": {
+     "path": "/ch/ua"
+    }
+   }
+  },
+  {
+   "tag": "in-ru",
+   "listen": "127.0.0.1",
+   "port": 18212,
+   "protocol": "vless",
+   "settings": {
+    "clients": [
+     {
+      "id": "__CLIENT_ID__"
+     }
+    ],
+    "decryption": "none"
+   },
+   "streamSettings": {
+    "network": "ws",
+    "wsSettings": {
+     "path": "/ch/ru"
+    }
+   }
+  },
+  {
+   "tag": "in-fr",
+   "listen": "127.0.0.1",
+   "port": 18213,
+   "protocol": "vless",
+   "settings": {
+    "clients": [
+     {
+      "id": "__CLIENT_ID__"
+     }
+    ],
+    "decryption": "none"
+   },
+   "streamSettings": {
+    "network": "ws",
+    "wsSettings": {
+     "path": "/ch/fr"
+    }
+   }
+  },
+  {
+   "tag": "in-dk",
+   "listen": "127.0.0.1",
+   "port": 18214,
+   "protocol": "vless",
+   "settings": {
+    "clients": [
+     {
+      "id": "__CLIENT_ID__"
+     }
+    ],
+    "decryption": "none"
+   },
+   "streamSettings": {
+    "network": "ws",
+    "wsSettings": {
+     "path": "/ch/dk"
+    }
+   }
+  }
+ ],
+ "outbounds": [
+  {
+   "tag": "out-jp",
+   "protocol": "socks",
+   "settings": {
+    "servers": [
+     {
+      "address": "127.0.0.1",
+      "port": 18100
+     }
+    ]
+   }
+  },
+  {
+   "tag": "out-kr",
+   "protocol": "socks",
+   "settings": {
+    "servers": [
+     {
+      "address": "127.0.0.1",
+      "port": 18101
+     }
+    ]
+   }
+  },
+  {
+   "tag": "out-us",
+   "protocol": "socks",
+   "settings": {
+    "servers": [
+     {
+      "address": "127.0.0.1",
+      "port": 18102
+     }
+    ]
+   }
+  },
+  {
+   "tag": "out-ca",
+   "protocol": "socks",
+   "settings": {
+    "servers": [
+     {
+      "address": "127.0.0.1",
+      "port": 18103
+     }
+    ]
+   }
+  },
+  {
+   "tag": "out-vn",
+   "protocol": "socks",
+   "settings": {
+    "servers": [
+     {
+      "address": "127.0.0.1",
+      "port": 18104
+     }
+    ]
+   }
+  },
+  {
+   "tag": "out-th",
+   "protocol": "socks",
+   "settings": {
+    "servers": [
+     {
+      "address": "127.0.0.1",
+      "port": 18105
+     }
+    ]
+   }
+  },
+  {
+   "tag": "out-mx",
+   "protocol": "socks",
+   "settings": {
+    "servers": [
+     {
+      "address": "127.0.0.1",
+      "port": 18106
+     }
+    ]
+   }
+  },
+  {
+   "tag": "out-ar",
+   "protocol": "socks",
+   "settings": {
+    "servers": [
+     {
+      "address": "127.0.0.1",
+      "port": 18107
+     }
+    ]
+   }
+  },
+  {
+   "tag": "out-ae",
+   "protocol": "socks",
+   "settings": {
+    "servers": [
+     {
+      "address": "127.0.0.1",
+      "port": 18108
+     }
+    ]
+   }
+  },
+  {
+   "tag": "out-ec",
+   "protocol": "socks",
+   "settings": {
+    "servers": [
+     {
+      "address": "127.0.0.1",
+      "port": 18109
+     }
+    ]
+   }
+  },
+  {
+   "tag": "out-hu",
+   "protocol": "socks",
+   "settings": {
+    "servers": [
+     {
+      "address": "127.0.0.1",
+      "port": 18110
+     }
+    ]
+   }
+  },
+  {
+   "tag": "out-ua",
+   "protocol": "socks",
+   "settings": {
+    "servers": [
+     {
+      "address": "127.0.0.1",
+      "port": 18111
+     }
+    ]
+   }
+  },
+  {
+   "tag": "out-ru",
+   "protocol": "socks",
+   "settings": {
+    "servers": [
+     {
+      "address": "127.0.0.1",
+      "port": 18112
+     }
+    ]
+   }
+  },
+  {
+   "tag": "out-fr",
+   "protocol": "socks",
+   "settings": {
+    "servers": [
+     {
+      "address": "127.0.0.1",
+      "port": 18113
+     }
+    ]
+   }
+  },
+  {
+   "tag": "out-dk",
+   "protocol": "socks",
+   "settings": {
+    "servers": [
+     {
+      "address": "127.0.0.1",
+      "port": 18114
+     }
+    ]
+   }
+  }
+ ],
+ "routing": {
+  "rules": [
+   {
+    "type": "field",
+    "inboundTag": [
+     "in-jp"
+    ],
+    "outboundTag": "out-jp"
+   },
+   {
+    "type": "field",
+    "inboundTag": [
+     "in-kr"
+    ],
+    "outboundTag": "out-kr"
+   },
+   {
+    "type": "field",
+    "inboundTag": [
+     "in-us"
+    ],
+    "outboundTag": "out-us"
+   },
+   {
+    "type": "field",
+    "inboundTag": [
+     "in-ca"
+    ],
+    "outboundTag": "out-ca"
+   },
+   {
+    "type": "field",
+    "inboundTag": [
+     "in-vn"
+    ],
+    "outboundTag": "out-vn"
+   },
+   {
+    "type": "field",
+    "inboundTag": [
+     "in-th"
+    ],
+    "outboundTag": "out-th"
+   },
+   {
+    "type": "field",
+    "inboundTag": [
+     "in-mx"
+    ],
+    "outboundTag": "out-mx"
+   },
+   {
+    "type": "field",
+    "inboundTag": [
+     "in-ar"
+    ],
+    "outboundTag": "out-ar"
+   },
+   {
+    "type": "field",
+    "inboundTag": [
+     "in-ae"
+    ],
+    "outboundTag": "out-ae"
+   },
+   {
+    "type": "field",
+    "inboundTag": [
+     "in-ec"
+    ],
+    "outboundTag": "out-ec"
+   },
+   {
+    "type": "field",
+    "inboundTag": [
+     "in-hu"
+    ],
+    "outboundTag": "out-hu"
+   },
+   {
+    "type": "field",
+    "inboundTag": [
+     "in-ua"
+    ],
+    "outboundTag": "out-ua"
+   },
+   {
+    "type": "field",
+    "inboundTag": [
+     "in-ru"
+    ],
+    "outboundTag": "out-ru"
+   },
+   {
+    "type": "field",
+    "inboundTag": [
+     "in-fr"
+    ],
+    "outboundTag": "out-fr"
+   },
+   {
+    "type": "field",
+    "inboundTag": [
+     "in-dk"
+    ],
+    "outboundTag": "out-dk"
+   }
+  ]
+ }
+}
